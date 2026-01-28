@@ -1,0 +1,13 @@
+<section class="card">
+  <h2>{{capitalize title}}</h2>
+  <a href="/api/tasks/create" class="btn">Create New Task</a>
+</section>
+
+<section class="card">
+  <h3>Task List</h3>
+  <ul class="item-list">
+    {{#each tasks}}
+    {{> task}}
+    {{/each}}
+  </ul>
+</section>

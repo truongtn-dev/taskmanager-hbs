@@ -1,0 +1,20 @@
+<li class="item">
+  <div>
+    <h4>{{title}}</h4>
+    <p>Status: {{status}}</p>
+    {{#if assignTo}}
+    <p>Assigned to: {{assignTo.name}} ({{assignTo.email}})</p>
+    {{/if}}
+    {{#if completedAt}}
+    <p>Completed At: {{formatDate completedAt}}</p>
+    {{/if}}
+  </div>
+  <div class="actions">
+    <form action="/api/tasks/complete/{{_id}}" method="POST" style="display:inline;">
+      <button type="submit">Complete</button>
+    </form>
+    <form action="/api/tasks/delete/{{_id}}" method="POST" style="display:inline;">
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+</li>
